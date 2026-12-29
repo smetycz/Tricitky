@@ -165,6 +165,7 @@ $('who').onchange=()=>{
 $('start').onclick=()=>{
   clearTimeout(aiT);
   if($('who').value==='net'){hostOnline();return}
+  const cpu=$('who').value==='cpu';
   P=[...document.querySelectorAll('.name input')].slice(0,cpu?1:8).map((i,k)=>({n:i.value.trim()||'Hráč '+(k+1),h:[30],rb:false}));
   if(cpu)P.push({n:'Počítač',h:[30],rb:false,ai:true});
   cur=0;bully=$('mode').value==='bully';pending=0;same=false;self=false;
