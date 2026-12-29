@@ -84,6 +84,9 @@ input,select{width:100%;font:600 1rem Inter,system-ui,sans-serif;border-radius:1
 #start{margin-top:4px}
 details{max-width:520px;margin:28px auto 0;color:var(--ink);opacity:.9}
 #join{max-width:520px;margin:auto;padding:22px}#join input,#invite input{margin-bottom:10px}#invite{margin-top:16px}
+#chat{max-width:520px;margin:18px auto 0;background:#00000030;border-radius:16px;padding:10px}
+#log{height:130px;overflow-y:auto;font-size:.92rem;padding:4px 6px}#log p{margin:0 0 4px;overflow-wrap:anywhere}#log .me b{color:var(--gold)}
+.cin{display:flex;gap:8px;margin-top:8px}.cin input{flex:1;min-width:0}.cin .small{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -119,6 +122,10 @@ details{max-width:520px;margin:28px auto 0;color:var(--ink);opacity:.9}
   <div id="table" class="row"></div>
   <div id="bank" class="row" aria-label="Bank"></div>
   <div class="actions"><button class="btn" id="main"></button><button class="btn alt" id="enough" hidden></button></div>
+  <div id="chat" hidden>
+    <div id="log" aria-live="polite"></div>
+    <div class="cin"><input id="cm" maxlength="200" placeholder="Napište zprávu…" aria-label="Zpráva"><button class="small" id="cs">Poslat</button></div>
+  </div>
   <div class="center"><button class="small" id="quit">Zpět na výběr hráčů</button></div>
 </section>
 
@@ -174,7 +181,7 @@ $('start').onclick=()=>{
 $('quit').onclick=()=>{
   clearTimeout(aiT);
   try{conn&&conn.close();peer&&peer.destroy()}catch(e){}
-  role=null;conn=null;peer=null;rem=false;$('invite').hidden=true;
+  role=null;conn=null;peer=null;rem=false;$('invite').hidden=true;$('log').replaceChildren();
   $('setup').hidden=false;$('game').hidden=true;
 };
 
@@ -357,6 +364,7 @@ function applySnap(s){
   $('table').classList.toggle('roll',!!busy);
 }
 function onData(d){
+  if(d.t==='c'){chatAdd(P&&P[1-me]?P[1-me].n:'Kamarád',String(d.m||'').slice(0,200),false);return}
   if(role==='guest'){if(d.t==='s')applySnap(d.s);return}
   if(role!=='host')return;
   if(d.t==='hello'&&$('game').hidden){
@@ -407,6 +415,21 @@ function joinOnline(id,name){
     });
   });
 }
+// chat: jen na obrazovce, nic se neukládá
+function chatAdd(who,text,mine){
+  const l=$('log'),p=document.createElement('p'),b=document.createElement('b');
+  if(mine)p.className='me';
+  b.textContent=who+': ';p.append(b,document.createTextNode(text));l.append(p);
+  while(l.children.length>50)l.firstChild.remove();
+  l.scrollTop=l.scrollHeight;
+}
+function chatSend(){
+  const v=$('cm').value.trim().slice(0,200);
+  if(!v||!conn||!conn.open||!P)return;
+  conn.send({t:'c',m:v});chatAdd(P[me].n,v,true);$('cm').value='';
+}
+$('cs').onclick=chatSend;
+$('cm').onkeydown=e=>{if(e.key==='Enter')chatSend()};
 $('copy').onclick=()=>{$('link').select();try{navigator.clipboard.writeText($('link').value)}catch(e){}};
 const hm=location.hash.match(/^#hra-([a-z0-9]+)$/);
 if(hm){$('setup').hidden=true;$('join').hidden=false;$('jbtn').onclick=()=>joinOnline(hm[1],$('jn').value.trim()||'Hráč 2')}
@@ -471,6 +494,7 @@ function render(){
   if(role&&!isAI()&&phase!=='over'&&P.indexOf(actor())!==me){
     $('main').textContent=actor().n+' hraje…';$('main').disabled=true;$('enough').hidden=true;
   }
+  $('chat').hidden=!role;
   if(role==='host'&&conn&&conn.open)conn.send({t:'s',s:snap()});
 }
 </script>
