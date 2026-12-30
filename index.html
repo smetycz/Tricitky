@@ -87,6 +87,8 @@ details{max-width:520px;margin:28px auto 0;color:var(--ink);opacity:.9}
 #chat{max-width:520px;margin:18px auto 0;background:#00000030;border-radius:16px;padding:10px}
 #log{height:130px;overflow-y:auto;font-size:.92rem;padding:4px 6px}#log p{margin:0 0 4px;overflow-wrap:anywhere}#log .me b{color:var(--gold)}
 .cin{display:flex;gap:8px;margin-top:8px}.cin input{flex:1;min-width:0}.cin .small{white-space:nowrap}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}header h1{margin:0}
+#langs{display:flex;gap:8px}#langs button{background:none;border:2px solid transparent;border-radius:8px;padding:3px;cursor:pointer;line-height:0;opacity:.6}#langs button.on{border-color:var(--gold);opacity:1}#langs svg{border-radius:3px;display:block}
 /* počítač: chat vpravo vedle kostek */
 @media(min-width:900px){
   main:has(#chat:not([hidden])){max-width:1040px}
@@ -104,28 +106,28 @@ details{max-width:520px;margin:28px auto 0;color:var(--ink);opacity:.9}
 </head>
 <body>
 <main>
-<h1>Třicítky</h1>
+<header><h1 data-i18n="h1">Třicítky</h1><div id="langs"><button data-l="cs" aria-label="Čeština" title="Čeština"><svg viewBox="0 0 3 2" width="30" height="20" aria-hidden="true"><rect width="3" height="1" fill="#fff"/><rect y="1" width="3" height="1" fill="#d7141a"/><path d="M0 0l1.5 1L0 2z" fill="#11457e"/></svg></button><button data-l="en" aria-label="English" title="English"><svg viewBox="0 0 19 10" width="30" height="16" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><path d="M0 1.15h19M0 2.69h19M0 4.23h19M0 5.77h19M0 7.31h19M0 8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/><path d="M1 1h5.6M1 2.7h5.6M1 4.4h5.6" stroke="#fff" stroke-width=".5" stroke-dasharray=".5 .85"/></svg></button></div></header>
 
 <section id="setup" class="paper">
   <div class="opts">
-    <label>Protihráč<select id="who"><option value="human">Další hráči</option><option value="cpu">Počítač</option><option value="net">Online (odkaz)</option></select></label>
-    <label>Varianta<select id="mode"><option value="std">Standardní</option><option value="bully">Šikana</option></select></label>
+    <label><span data-i18n="opp">Protihráč</span><select id="who"><option value="human" data-i18n="oppHuman">Další hráči</option><option value="cpu" data-i18n="oppCpu">Počítač</option><option value="net" data-i18n="oppNet">Online (odkaz)</option></select></label>
+    <label><span data-i18n="variant">Varianta</span><select id="mode"><option value="std" data-i18n="vStd">Standardní</option><option value="bully" data-i18n="vBully">Šikana</option></select></label>
   </div>
-  <p class="hint">Každý začíná s 30 body. V šikaně hází příští hráč odebírací číslo na sebe.</p>
+  <p class="hint" data-i18n="hint">Každý začíná s 30 body. V šikaně hází příští hráč odebírací číslo na sebe.</p>
   <div id="names"></div>
-  <button class="small" id="add">Přidat hráče</button>
+  <button class="small" id="add" data-i18n="add">Přidat hráče</button>
   <button class="btn" id="start">Začít hru</button>
   <div id="invite" hidden>
-    <p>Pošlete kamarádovi tento odkaz. Stránku nechte otevřenou, hra běží u vás.</p>
-    <input id="link" readonly aria-label="Odkaz na pozvání"><button class="small" id="copy">Kopírovat odkaz</button>
+    <p data-i18n="invite">Pošlete kamarádovi tento odkaz. Stránku nechte otevřenou, hra běží u vás.</p>
+    <input id="link" readonly data-aria="inviteAria" aria-label="Odkaz na pozvání"><button class="small" id="copy" data-i18n="copy">Kopírovat odkaz</button>
     <p class="hint" id="st"></p>
   </div>
 </section>
 
 <section id="join" class="paper" hidden>
-  <p>Kamarád vás zve do hry Třicítky. Zadejte své jméno:</p>
-  <input id="jn" maxlength="16" value="Hráč 2" aria-label="Vaše jméno">
-  <button class="btn" id="jbtn">Připojit se</button>
+  <p data-i18n="joinTxt">Kamarád vás zve do hry Třicítky. Zadejte své jméno:</p>
+  <input id="jn" maxlength="16" value="Hráč 2" data-aria="yourName" aria-label="Vaše jméno">
+  <button class="btn" id="jbtn" data-i18n="joinBtn">Připojit se</button>
   <p class="hint" id="jst"></p>
 </section>
 
@@ -137,26 +139,98 @@ details{max-width:520px;margin:28px auto 0;color:var(--ink);opacity:.9}
   <div class="actions"><button class="btn" id="main"></button><button class="btn alt" id="enough" hidden></button></div>
   <div id="chat" hidden>
     <div id="log" aria-live="polite"></div>
-    <div class="cin"><input id="cm" maxlength="200" placeholder="Napište zprávu…" aria-label="Zpráva"><button class="small" id="cs">Poslat</button></div>
+    <div class="cin"><input id="cm" maxlength="200" data-ph="chatPh" data-aria="msgAria" placeholder="Napište zprávu…" aria-label="Zpráva"><button class="small" id="cs" data-i18n="send">Poslat</button></div>
   </div>
-  <div class="center"><button class="small" id="quit">Zpět na výběr hráčů</button></div>
+  <div class="center"><button class="small" id="quit" data-i18n="quit">Zpět na výběr hráčů</button></div>
 </section>
 
 <details>
-  <summary>Pravidla</summary>
-  <p>Hoď šesti kostkami. Po každém hodu odlož do banku aspoň jednu a zbytkem házej znovu, dokud jich v banku není šest. Dokud máš v součtu méně než 30, můžeš tah ukončit dřív tlačítkem „Stačí mi“ a chybějící body si odečíst.</p>
-  <p>Součet pod 30: o rozdíl přijdeš ty. Přesně 30: nic se nemění. Nad 30: rozdíl je odebírací číslo.</p>
-  <p>V útoku házíš znovu šesti kostkami a odkládáš odebírací číslo. Jakmile v některém hodu nepadne, útok končí a hraje další hráč. Součet těchto kostek ztratí další hráč. Když ho dostaneš na všech šesti, útočíš ještě jednou a body se sčítají.</p>
-  <p>Kdo nemá body, vypadává. Vyhrává poslední hráč ve hře.</p>
-  <p>Šikana: kdo hodí přes 30, neútočí. Další hráč musí na sebe házet odebírací číslo a háže, dokud padá (šest kostek znamená další kolo). Pak hází svůj běžný tah.</p>
-  <p>Proti počítači: napište jen své jméno. Počítač hraje sám a při odkládání kostek počítá nejlepší možný tah.</p>
-  <p>Dokoupení: kdo přijde o všechny body, dostane jednu další šanci. Dokoupí se hned, automaticky, jakmile klesne na 0 bodů. Pokud se ještě nedokoupil někdo další, dostane nejmenší skóre z nedokoupených hráčů. Pokud jsou ostatní už dokoupení, dostane skóre toho z nich, kdo má bodů nejvíc. Podruhé už vypadává.</p>
+  <summary data-i18n="rules">Pravidla</summary>
+  <p data-i18n="r1"></p>
+  <p data-i18n="r2"></p>
+  <p data-i18n="r3"></p>
+  <p data-i18n="r4"></p>
+  <p data-i18n="r5"></p>
+  <p data-i18n="r6"></p>
+  <p data-i18n="r7"></p>
 </details>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const GRAVE='<svg class="grave" viewBox="0 0 40 48" role="img" aria-label="Hrobeček"><path d="M6 44V19a14 14 0 0 1 28 0v25z" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 11v14M14 16h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="20" y="38" font-size="8" font-weight="700" font-family="sans-serif" text-anchor="middle" fill="currentColor">RIP</text><path d="M1 44h38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+// ---- jazyky / languages ----
+let lang=(navigator.language||'').slice(0,2)==='cs'?'cs':'en';
+try{const sv=localStorage.getItem('lang');if(sv==='cs'||sv==='en')lang=sv}catch(e){}
+const T={
+cs:{
+ title:'Třicítky – hra s kostkami',h1:'Třicítky',opp:'Protihráč',oppHuman:'Další hráči',oppCpu:'Počítač',oppNet:'Online (odkaz)',variant:'Varianta',vStd:'Standardní',vBully:'Šikana',
+ hint:'Každý začíná s 30 body. V šikaně hází příští hráč odebírací číslo na sebe.',add:'Přidat hráče',start:'Začít hru',mkLink:'Vytvořit odkaz',
+ invite:'Pošlete kamarádovi tento odkaz. Stránku nechte otevřenou, hra běží u vás.',inviteAria:'Odkaz na pozvání',copy:'Kopírovat odkaz',
+ joinTxt:'Kamarád vás zve do hry Třicítky. Zadejte své jméno:',yourName:'Vaše jméno',joinBtn:'Připojit se',
+ chatPh:'Napište zprávu…',msgAria:'Zpráva',send:'Poslat',quit:'Zpět na výběr hráčů',rules:'Pravidla',
+ r1:'Hoď šesti kostkami. Po každém hodu odlož do banku aspoň jednu a zbytkem házej znovu, dokud jich v banku není šest. Dokud máš v součtu méně než 30, můžeš tah ukončit dřív tlačítkem „Stačí mi“ a chybějící body si odečíst.',r2:'Součet pod 30: o rozdíl přijdeš ty. Přesně 30: nic se nemění. Nad 30: rozdíl je odebírací číslo.',r3:'V útoku házíš znovu šesti kostkami a odkládáš odebírací číslo. Jakmile v některém hodu nepadne, útok končí a hraje další hráč. Součet těchto kostek ztratí další hráč. Když ho dostaneš na všech šesti, útočíš ještě jednou a body se sčítají.',r4:'Kdo nemá body, vypadává. Vyhrává poslední hráč ve hře.',r5:'Šikana: kdo hodí přes 30, neútočí. Další hráč musí na sebe házet odebírací číslo a háže, dokud padá (šest kostek znamená další kolo). Pak hází svůj běžný tah.',r6:'Proti počítači: napište jen své jméno. Počítač hraje sám a při odkládání kostek počítá nejlepší možný tah.',r7:'Dokoupení: kdo přijde o všechny body, dostane jednu další šanci. Dokoupí se hned, automaticky, jakmile klesne na 0 bodů. Pokud se ještě nedokoupil někdo další, dostane nejmenší skóre z nedokoupených hráčů. Pokud jsou ostatní už dokoupení, dostane skóre toho z nich, kdo má bodů nejvíc. Podruhé už vypadává.',
+ pts:n=>n+(n===1?' bod':n>1&&n<5?' body':' bodů'),player:n=>'Hráč '+n,remove:'Odebrat',nameAria:'Jméno hráče',cpu:'Počítač',friend:'Kamarád',
+ turn:n=>'Na tahu: '+n,rollHint:'Hoď kostkami a nasbírej aspoň 30.',pickHint:'Vyber aspoň jednu kostku do banku.',winner:n=>'Vítěz: '+n,rolling:'Kostky se kutálejí…',
+ selfNum:n=>'Na sebe házíš číslo '+n,takeNum:n=>'Odebírací číslo: '+n,hit:n=>'Zásah! Kostek: '+n+'.',noHit:'Tentokrát nepadlo.',
+ bullyOver:x=>'Součet '+x+' – přes 30!',mustSelf:(n,d)=>n+' musí na sebe házet číslo '+d+'.',
+ sumAttack:x=>'Součet '+x+'. Útok!',attackInfo:(d,v)=>'Odebírací číslo je '+d+'. Házej na hráče '+v+'.',
+ sum:x=>'Součet '+x,loses:(n,k,o,w)=>n+' ztrácí '+pts(k)+' ('+o+' → '+w+').',outS:'Vypadává.',exact30:'Přesně 30!',noChange:(n,x)=>n+': skóre se nemění, zůstává '+x+'.',
+ allSix:'Všech šest!',again:x=>'Útoč znovu, body se sčítají. Zatím '+pts(x)+'.',
+ attackEnd:'Konec útoku',nothingMore:'Už nic nepadlo!',nothing:'Nic nepadlo!',
+ vLoses:(n,k)=>n+' ztrácí '+pts(k)+'.',vLosesOut:(n,k)=>n+' ztrácí '+pts(k)+' a vypadává.',numMiss:(x,n)=>'Číslo '+x+' nepadlo, '+n+' neztrácí nic.',
+ nextP:'Na řadě je další hráč.',contStd:'Pokračuje standardním hodem.',buy:(n,k)=>'Dokoupení: '+n+' dostává '+pts(k)+'.',
+ collected:x=>'Nasbíráno k odebrání: '+pts(x),bankSel:x=>'V banku s výběrem: '+x,rebought:'dokoupeno',outTag:'vypadl',bankEmpty:'Bank je prázdný',
+ btnNew:'Nová hra',btnSelfRoll:(n,d)=>n+': hodit na sebe číslo '+d,btnOwn:n=>n+': hodit svůj tah',btnRoll:n=>n+': hodit kostkami',btnAtk:'Hodit na útok',btnRoll0:'Hodit kostkami',
+ btnPick:'Vyber kostku',btnEval:'Vyhodnotit',btnAttack:'Útočit!',btnKeep:k=>'Odložit a hodit zbylé ('+k+')',btnSix:'Všech šest! Pokračovat',btnRest:k=>'Hodit zbylé ('+k+')',
+ busyBtn:'Hází se…',cpuPlays:'Počítač hraje…',plays:n=>n+' hraje…',enough:(x,k)=>'Stačí mi '+x+' (−'+pts(k)+')',dieAria:v=>'Kostka '+v,grave:'Hrobeček',
+ noPeerHost:'Online hra potřebuje knihovnu PeerJS a vlastní hosting (např. GitHub Pages).',waiting:'Čekám na kamaráda…',connFail:e=>'Spojení se nepodařilo ('+e+').',
+ friendLeft:'Kamarád se odpojil.',hostLeft:'Hostitel se odpojil.',connLost:'Spojení přerušeno',noPeerGuest:'Online hra potřebuje knihovnu PeerJS a připojení k internetu.',
+ joined:'Spojeno, čekám na začátek hry…',ended:'Spojení bylo ukončeno.'},
+en:{
+ title:'Thirty – a dice game',h1:'Thirty',opp:'Opponent',oppHuman:'Other players',oppCpu:'Computer',oppNet:'Online (link)',variant:'Variant',vStd:'Standard',vBully:'Bully',
+ hint:'Everyone starts with 30 points. In Bully, the next player rolls the take-away number on themselves.',add:'Add player',start:'Start game',mkLink:'Create link',
+ invite:'Send this link to your friend. Keep this page open, the game runs on your side.',inviteAria:'Invitation link',copy:'Copy link',
+ joinTxt:'Your friend invites you to play Thirty. Enter your name:',yourName:'Your name',joinBtn:'Join',
+ chatPh:'Type a message…',msgAria:'Message',send:'Send',quit:'Back to player selection',rules:'Rules',
+ r1:'Roll six dice. After each roll, set aside at least one die in the bank and roll the rest again until all six are banked. While your total is under 30, you may end your turn early with the “Stop” button and take the missing points off your score.',r2:'Total under 30: you lose the difference. Exactly 30: nothing changes. Over 30: the difference is the take-away number.',r3:'In an attack you roll all six dice again and set aside the take-away number. As soon as a roll contains none, the attack ends and the next player takes their turn. The next player loses the sum of those dice. If you get it on all six dice, you attack once more and the points add up.',r4:'A player with no points is eliminated. The last player left wins.',r5:'Bully: whoever rolls over 30 does not attack. The next player must roll the take-away number on themselves and keeps rolling while it comes up (six dice means another round). Then they take their normal turn.',r6:'Against the computer: just enter your name. The computer plays by itself and calculates the best possible move when setting dice aside.',r7:'Buy-in: a player who loses all points gets one more chance. They buy back in immediately and automatically when they drop to 0 points. If another player hasn\'t bought back in yet, they get the lowest score among those who haven\'t. If everyone else has already bought back in, they get the score of the one with the most points. The second time, they are eliminated.',
+ pts:n=>n+(n===1?' point':' points'),player:n=>'Player '+n,remove:'Remove',nameAria:'Player name',cpu:'Computer',friend:'Friend',
+ turn:n=>'Turn: '+n,rollHint:'Roll the dice and collect at least 30.',pickHint:'Pick at least one die to bank.',winner:n=>'Winner: '+n,rolling:'Dice are rolling…',
+ selfNum:n=>'Rolling the number '+n+' on yourself',takeNum:n=>'Take-away number: '+n,hit:n=>'Hit! Dice: '+n+'.',noHit:'No luck this time.',
+ bullyOver:x=>'Total '+x+' – over 30!',mustSelf:(n,d)=>n+' must roll the number '+d+' on themselves.',
+ sumAttack:x=>'Total '+x+'. Attack!',attackInfo:(d,v)=>'The take-away number is '+d+'. Rolling against '+v+'.',
+ sum:x=>'Total '+x,loses:(n,k,o,w)=>n+' loses '+pts(k)+' ('+o+' → '+w+').',outS:'Eliminated.',exact30:'Exactly 30!',noChange:(n,x)=>n+': score unchanged, stays at '+x+'.',
+ allSix:'All six!',again:x=>'Attack again, points add up. So far '+pts(x)+'.',
+ attackEnd:'End of attack',nothingMore:'Nothing more came up!',nothing:'Nothing came up!',
+ vLoses:(n,k)=>n+' loses '+pts(k)+'.',vLosesOut:(n,k)=>n+' loses '+pts(k)+' and is eliminated.',numMiss:(x,n)=>'The number '+x+' did not come up, '+n+' loses nothing.',
+ nextP:"It's the next player's turn.",contStd:'Continues with a standard roll.',buy:(n,k)=>'Buy-in: '+n+' gets '+pts(k)+'.',
+ collected:x=>'Collected to take away: '+pts(x),bankSel:x=>'In bank with selection: '+x,rebought:'bought back',outTag:'out',bankEmpty:'Bank is empty',
+ btnNew:'New game',btnSelfRoll:(n,d)=>n+': roll '+d+' on yourself',btnOwn:n=>n+': take your turn',btnRoll:n=>n+': roll the dice',btnAtk:'Roll to attack',btnRoll0:'Roll the dice',
+ btnPick:'Pick a die',btnEval:'Score turn',btnAttack:'Attack!',btnKeep:k=>'Bank and roll the rest ('+k+')',btnSix:'All six! Continue',btnRest:k=>'Roll the rest ('+k+')',
+ busyBtn:'Rolling…',cpuPlays:'Computer is playing…',plays:n=>n+' is playing…',enough:(x,k)=>'Stop at '+x+' (−'+pts(k)+')',dieAria:v=>'Die '+v,grave:'Tombstone',
+ noPeerHost:'Online play needs the PeerJS library and your own hosting (e.g. GitHub Pages).',waiting:'Waiting for your friend…',connFail:e=>'Connection failed ('+e+').',
+ friendLeft:'Your friend disconnected.',hostLeft:'The host disconnected.',connLost:'Connection lost',noPeerGuest:'Online play needs the PeerJS library and an internet connection.',
+ joined:'Connected, waiting for the game to start…',ended:'The connection was closed.'}
+};
+function tr(k,...a){const v=T[lang][k];return typeof v==='function'?v(...a):v}
+const pts=n=>tr('pts',n);
+// zprávy ve hře se ukládají jako {klíč, argumenty}, aby je každý hráč viděl ve svém jazyce
+const M=(k,...a)=>({k,a});
+const fm=x=>Array.isArray(x)?x.filter(Boolean).map(fm).join(' '):(x&&x.k?tr(x.k,...x.a):(x||''));
+function updateStart(){$('start').textContent=tr($('who').value==='net'?'mkLink':'start')}
+function applyLang(){
+  document.documentElement.lang=lang;document.title=tr('title');
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=tr(e.dataset.ph));
+  document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.aria)));
+  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  document.querySelectorAll('.name input').forEach((i,k)=>{if(!i.dataset.t)i.value=tr('player',k+1)});
+  document.querySelectorAll('.name button').forEach(b=>b.textContent=tr('remove'));
+  if(!$('jn').dataset.t)$('jn').value=tr('player',2);
+  if(P)P.forEach(p=>{if(p.ai)p.n=tr('cpu')});
+  updateStart();
+}
+
+const GRAVE=()=>'<svg class="grave" viewBox="0 0 40 48" role="img" aria-label="'+tr('grave')+'"><path d="M6 44V19a14 14 0 0 1 28 0v25z" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 11v14M14 16h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="20" y="38" font-size="8" font-weight="700" font-family="sans-serif" text-anchor="middle" fill="currentColor">RIP</text><path d="M1 44h38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
 let P,cur,phase,dice,bank,sel,target,hits,msg,pos,bully,pending=0,same=false,self=false,note='',aiT,busy=false;
 // náhodné rozházení: šest polí 3×2 v náhodném pořadí, v každém posun a natočení
 function scatter(){
@@ -170,8 +244,8 @@ function addName(v){
   const n=$('names').children.length;
   if(n>=8)return;
   const d=document.createElement('div');d.className='name';
-  const i=document.createElement('input');i.value=v||'Hráč '+(n+1);i.maxLength=16;i.setAttribute('aria-label','Jméno hráče');
-  const x=document.createElement('button');x.className='small';x.textContent='Odebrat';
+  const i=document.createElement('input');i.value=v||tr('player',n+1);i.maxLength=16;i.setAttribute('aria-label',tr('nameAria'));i.oninput=()=>{i.dataset.t=1};
+  const x=document.createElement('button');x.className='small';x.textContent=tr('remove');
   x.onclick=()=>{if($('names').children.length>2)d.remove()};
   d.append(i,x);$('names').append(d);
 }
@@ -180,14 +254,14 @@ $('add').onclick=()=>addName();
 $('who').onchange=()=>{
   const v=$('who').value;
   $('setup').classList.toggle('cpu',v!=='human');
-  $('start').textContent=v==='net'?'Vytvořit odkaz':'Začít hru';
+  updateStart();
 };
 $('start').onclick=()=>{
   clearTimeout(aiT);
   if($('who').value==='net'){hostOnline();return}
   const cpu=$('who').value==='cpu';
-  P=[...document.querySelectorAll('.name input')].slice(0,cpu?1:8).map((i,k)=>({n:i.value.trim()||'Hráč '+(k+1),h:[30],rb:false}));
-  if(cpu)P.push({n:'Počítač',h:[30],rb:false,ai:true});
+  P=[...document.querySelectorAll('.name input')].slice(0,cpu?1:8).map((i,k)=>({n:i.value.trim()||tr('player',k+1),h:[30],rb:false}));
+  if(cpu)P.push({n:tr('cpu'),h:[30],rb:false,ai:true});
   cur=0;bully=$('mode').value==='bully';pending=0;same=false;self=false;
   $('setup').hidden=true;$('game').hidden=false;newTurn();
 };
@@ -199,7 +273,6 @@ $('quit').onclick=()=>{
 };
 
 const score=p=>p.h[p.h.length-1];
-const body=n=>n+(n===1?' bod':n>1&&n<5?' body':' bodů');
 // ve hře je ten, kdo má body, nebo se ještě nedokoupil
 const inGame=p=>score(p)>0||!p.rb;
 // další hráč na tahu
@@ -213,13 +286,13 @@ function buyIn(p){
   return f.length?Math.min(...f.map(score)):Math.max(...o.map(score));
 }
 const sum=()=>bank.reduce((a,d)=>a+d.v,0);
-let bought='';
+let bought=[];
 // ubrání bodů; kdo klesne na 0 poprvé, dokoupí se hned a automaticky
 function lose(p,n){
   p.h.push(Math.max(0,score(p)-n));
   if(score(p)<=0&&!p.rb){
     const b=buyIn(p);p.h.push(b);p.rb=true;
-    bought+=' Dokoupení: '+p.n+' dostává '+body(b)+'.';
+    bought.push(M('buy',p.n,b));
   }
 }
 function reset(){dice=[];bank=[];sel=new Set()}
@@ -227,14 +300,14 @@ function reset(){dice=[];bank=[];sel=new Set()}
 function newTurn(){
   reset();phase='normal';hits=0;
   const p=P[cur];
-  msg=['Na tahu: '+p.n,'Hoď kostkami a nasbírej aspoň 30.'];
+  msg=[M('turn',p.n),M('rollHint')];
   render();
 }
 function endTurn(title,text){
   const alive=P.filter(inGame);
   phase=alive.length<2?'over':'done';
-  text+=bought;bought='';
-  msg=phase==='over'?['Vítěz: '+alive[0].n,text]:[title,text];
+  const tx=[text,...bought];bought=[];
+  msg=phase==='over'?[M('winner',alive[0].n),tx]:[title,tx];
 }
 function throwDice(){
   const k=6-bank.length;
@@ -242,8 +315,8 @@ function throwDice(){
   sel=new Set();pos=scatter();
   if(phase==='attack'){
     dice.forEach((v,i)=>{if(v===target)sel.add(i)});
-    msg=[(self?'Na sebe házíš číslo ':'Odebírací číslo: ')+target, sel.size?'Zásah! Kostek: '+sel.size+'.':'Tentokrát nepadlo.'];
-  }else msg=['Na tahu: '+P[cur].n,'Vyber aspoň jednu kostku do banku.'];
+    msg=[M(self?'selfNum':'takeNum',target),sel.size?M('hit',sel.size):M('noHit')];
+  }else msg=[M('turn',P[cur].n),M('pickHint')];
   if(note){msg[1]=note+' '+msg[1];note=''}
   busy=true;render();$('table').classList.add('roll');
   setTimeout(()=>{busy=false;$('table').classList.remove('roll');if(phase==='attack'){const vs=score(self?P[cur]:P[vic()]);if(!sel.size)missAttack();else if((hits+bank.length+sel.size)*target>=vs)missAttack(sel.size)}else if(phase==='normal'&&dice.length===1){sel.add(0);autoEval()}render()},450);
@@ -259,22 +332,22 @@ function attackOver(){
 function finishNormal(){
   const s=sum(),d=s-30,p=P[cur];
   if(d>0){
-    if(bully){pending=d;endTurn('Součet '+s+' – přes 30!',P[nextAlive()].n+' musí na sebe házet číslo '+d+'.');return}
+    if(bully){pending=d;endTurn(M('bullyOver',s),M('mustSelf',P[nextAlive()].n,d));return}
     reset();phase='attack';target=d;
-    msg=['Součet '+s+'. Útok!','Odebírací číslo je '+d+'. Házej na hráče '+P[vic()].n+'.'];
-  }else if(d<0){const o=score(p);lose(p,-d);endTurn('Součet '+s,p.n+' ztrácí '+body(-d)+' ('+o+' → '+Math.max(0,o+d)+').'+(score(p)?'':' Vypadává.'))}
-  else endTurn('Přesně 30!',p.n+': skóre se nemění, zůstává '+score(p)+'.');
+    msg=[M('sumAttack',s),M('attackInfo',d,P[vic()].n)];
+  }else if(d<0){const o=score(p);lose(p,-d);endTurn(M('sum',s),[M('loses',p.n,-d,o,Math.max(0,o+d)),score(p)?'':M('outS')])}
+  else endTurn(M('exact30'),M('noChange',p.n,score(p)));
 }
 function finishAttack(){
   hits+=6;reset();
-  msg=['Všech šest!','Útoč znovu, body se sčítají. Zatím '+body(hits*target)+'.'];
+  msg=[M('allSix'),M('again',hits*target)];
 }
 // hod bez odebíracího čísla ukončí útok i tah
 function missAttack(n=0){
   const v=self?P[cur]:P[vic()],dmg=(hits+bank.length+n)*target;
   if(dmg)lose(v,dmg);
-  endTurn(n?'Konec útoku':dmg?'Už nic nepadlo!':'Nic nepadlo!',(dmg?v.n+' ztrácí '+body(dmg)+(score(v)>0?'.':' a vypadává.'):'Číslo '+target+' nepadlo, '+v.n+' neztrácí nic.')+(self?'':' Na řadě je další hráč.'));
-  if(self&&phase==='done'&&score(v)){same=true;msg[1]+=' Pokračuje standardním hodem.'}
+  endTurn(M(n?'attackEnd':dmg?'nothingMore':'nothing'),[dmg?M(score(v)>0?'vLoses':'vLosesOut',v.n,dmg):M('numMiss',target,v.n),self?'':M('nextP')]);
+  if(self&&phase==='done'&&score(v)){same=true;msg[1].push(M('contStd'))}
   self=false;
 }
 // všechny kostky vybrané a součet nejvýš 30: vyhodnotí se samo
@@ -377,12 +450,12 @@ function applySnap(s){
   $('table').classList.toggle('roll',!!busy);
 }
 function onData(d){
-  if(d.t==='c'){chatAdd(P&&P[1-me]?P[1-me].n:'Kamarád',String(d.m||'').slice(0,200),false);return}
+  if(d.t==='c'){chatAdd(P&&P[1-me]?P[1-me].n:tr('friend'),String(d.m||'').slice(0,200),false);return}
   if(role==='guest'){if(d.t==='s')applySnap(d.s);return}
   if(role!=='host')return;
   if(d.t==='hello'&&$('game').hidden){
-    const n1=$('names').children[0].querySelector('input').value.trim()||'Hráč 1';
-    let n2=String(d.n||'').trim().slice(0,16)||'Hráč 2';if(n2===n1)n2+=' (2)';
+    const n1=$('names').children[0].querySelector('input').value.trim()||tr('player',1);
+    let n2=String(d.n||'').trim().slice(0,16)||tr('player',2);if(n2===n1)n2+=' (2)';
     P=[{n:n1,h:[30],rb:false},{n:n2,h:[30],rb:false}];
     cur=0;bully=$('mode').value==='bully';pending=0;same=false;self=false;
     $('setup').hidden=true;$('game').hidden=false;newTurn();
@@ -397,34 +470,34 @@ function onData(d){
 }
 function hostOnline(){
   $('invite').hidden=false;
-  if(!window.Peer){$('st').textContent='Online hra potřebuje knihovnu PeerJS a vlastní hosting (např. GitHub Pages).';return}
+  if(!window.Peer){$('st').textContent=tr('noPeerHost');return}
   const code=Math.random().toString(36).slice(2,10);
   role='host';me=0;
   peer=new Peer('tricitky-'+code);
-  peer.on('open',()=>{$('link').value=location.href.split('#')[0]+'#hra-'+code;$('st').textContent='Čekám na kamaráda…'});
-  peer.on('error',e=>{$('st').textContent='Spojení se nepodařilo ('+e.type+').'});
+  peer.on('open',()=>{$('link').value=location.href.split('#')[0]+'#hra-'+code;$('st').textContent=tr('waiting')});
+  peer.on('error',e=>{$('st').textContent=tr('connFail',e.type)});
   peer.on('connection',c=>{
     if(conn){c.close();return}
     conn=c;c.on('data',onData);
     c.on('close',()=>{
       conn=null;
-      if($('game').hidden)$('st').textContent='Kamarád se odpojil.';
-      else if(phase!=='over'){msg=['Spojení přerušeno','Kamarád se odpojil.'];phase='over';render()}
+      if($('game').hidden)$('st').textContent=tr('friendLeft');
+      else if(phase!=='over'){msg=[M('connLost'),M('friendLeft')];phase='over';render()}
     });
   });
 }
 function joinOnline(id,name){
-  if(!window.Peer){$('jst').textContent='Online hra potřebuje knihovnu PeerJS a připojení k internetu.';return}
+  if(!window.Peer){$('jst').textContent=tr('noPeerGuest');return}
   role='guest';me=1;
   peer=new Peer();
-  peer.on('error',e=>{$('jst').textContent='Spojení se nepodařilo ('+e.type+').'});
+  peer.on('error',e=>{$('jst').textContent=tr('connFail',e.type)});
   peer.on('open',()=>{
     conn=peer.connect('tricitky-'+id,{reliable:true});
-    conn.on('open',()=>{conn.send({t:'hello',n:name});$('jst').textContent='Spojeno, čekám na začátek hry…'});
+    conn.on('open',()=>{conn.send({t:'hello',n:name});$('jst').textContent=tr('joined')});
     conn.on('data',onData);
     conn.on('close',()=>{
-      if(P&&phase!=='over'){msg=['Spojení přerušeno','Hostitel se odpojil.'];phase='over';render()}
-      else $('jst').textContent='Spojení bylo ukončeno.';
+      if(P&&phase!=='over'){msg=[M('connLost'),M('hostLeft')];phase='over';render()}
+      else $('jst').textContent=tr('ended');
     });
   });
 }
@@ -445,30 +518,30 @@ $('cs').onclick=chatSend;
 $('cm').onkeydown=e=>{if(e.key==='Enter')chatSend()};
 $('copy').onclick=()=>{$('link').select();try{navigator.clipboard.writeText($('link').value)}catch(e){}};
 const hm=location.hash.match(/^#hra-([a-z0-9]+)$/);
-if(hm){$('setup').hidden=true;$('join').hidden=false;$('jbtn').onclick=()=>joinOnline(hm[1],$('jn').value.trim()||'Hráč 2')}
+if(hm){$('setup').hidden=true;$('join').hidden=false;$('jbtn').onclick=()=>joinOnline(hm[1],$('jn').value.trim()||tr('player',2))}
 
 function die(v,tag){
   const e=document.createElement(tag);e.className='die';
   const on={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[v];
   for(let c=0;c<9;c++){const s=document.createElement(on.includes(c)?'i':'span');e.append(s)}
-  e.setAttribute('aria-label','Kostka '+v);return e;
+  e.setAttribute('aria-label',tr('dieAria',v));return e;
 }
 function render(){
   $('sheet').replaceChildren(...P.map((p,i)=>{
     const c=document.createElement('div');
     c.className='col'+(i===(phase==='done'&&!same?nextAlive():cur)&&phase!=='over'?' on':'')+(score(p)>0?'':p.rb?' out':' pend')+(p.rb?' rb':'');
     const b=document.createElement('b');b.textContent=p.n;c.append(b);
-    if(p.rb){const g=document.createElement('span');g.className='tag';g.textContent=score(p)>0?'dokoupeno':'vypadl';c.append(g)}
+    if(p.rb){const g=document.createElement('span');g.className='tag';g.textContent=tr(score(p)>0?'rebought':'outTag');c.append(g)}
     p.h.slice(-4,-1).forEach(x=>{const s=document.createElement('s');s.textContent=x;c.append(s)});
-    const t=document.createElement('strong');if(score(p)<=0&&p.rb)t.innerHTML=GRAVE;else t.textContent=score(p)>0?score(p):'0';c.append(t);return c;
+    const t=document.createElement('strong');if(score(p)<=0&&p.rb)t.innerHTML=GRAVE();else t.textContent=score(p)>0?score(p):'0';c.append(t);return c;
   }));
-  const h=document.createElement('h2');h.textContent=busy?'Kostky se kutálejí…':msg[0];
-  const a=document.createElement('p');a.textContent=busy?'':msg[1];
+  const h=document.createElement('h2');h.textContent=busy?tr('rolling'):fm(msg[0]);
+  const a=document.createElement('p');a.textContent=busy?'':fm(msg[1]);
   const q=document.createElement('p');
   const picked=[...sel].reduce((s,i)=>s+dice[i],0);
-  if(phase==='normal'&&!busy&&(bank.length||sel.size))q.textContent='V banku s výběrem: '+(sum()+picked);
+  if(phase==='normal'&&!busy&&(bank.length||sel.size))q.textContent=tr('bankSel',sum()+picked);
   if(phase==='attack'&&!busy){
-    const n=hits+bank.length+sel.size;q.textContent='Nasbíráno k odebrání: '+body(n*target);
+    const n=hits+bank.length+sel.size;q.textContent=tr('collected',n*target);
   }
   $('info').replaceChildren(h,a,q);
   $('table').replaceChildren(...dice.map((v,i)=>{
@@ -483,33 +556,39 @@ function render(){
     return e;
   }));
   $('bank').replaceChildren(...bank.map(d=>{return die(d.v,'div')}));
-  if(!bank.length)$('bank').textContent='Bank je prázdný';
+  if(!bank.length)$('bank').textContent=tr('bankEmpty');
 
   let label,off=busy;
   const left=6-bank.length;
-  if(phase==='over')label='Nová hra';
-  else if(phase==='done')label=pending?P[nextAlive()].n+': hodit na sebe číslo '+pending:same?P[cur].n+': hodit svůj tah':P[nextAlive()].n+': hodit kostkami';
-  else if(!dice.length)label=phase==='attack'?'Hodit na útok':'Hodit kostkami';
+  if(phase==='over')label=tr('btnNew');
+  else if(phase==='done')label=pending?tr('btnSelfRoll',P[nextAlive()].n,pending):same?tr('btnOwn',P[cur].n):tr('btnRoll',P[nextAlive()].n);
+  else if(!dice.length)label=tr(phase==='attack'?'btnAtk':'btnRoll0');
   else if(phase==='normal'){
     off=off||!sel.size;
-    label=!sel.size?'Vyber kostku':sel.size===left?(bully?'Vyhodnotit':'Útočit!'):'Odložit a hodit zbylé ('+(left-sel.size)+')';
-  }else if(attackOver())label='Všech šest! Pokračovat';
-  else label='Hodit zbylé ('+(dice.length-sel.size)+')';
-  $('main').textContent=busy?'Hází se…':label;$('main').disabled=off;
+    label=!sel.size?tr('btnPick'):sel.size===left?tr(bully?'btnEval':'btnAttack'):tr('btnKeep',left-sel.size);
+  }else if(attackOver())label=tr('btnSix');
+  else label=tr('btnRest',dice.length-sel.size);
+  $('main').textContent=busy?tr('busyBtn'):label;$('main').disabled=off;
   const total=sum()+picked;
   $('enough').hidden=!(phase==='normal'&&!busy&&sel.size&&sel.size<left&&total<30);
-  $('enough').textContent='Stačí mi '+total+' (−'+body(30-total)+')';
+  $('enough').textContent=tr('enough',total,30-total);
   clearTimeout(aiT);
   if(!$('game').hidden&&isAI()){
-    $('main').textContent='Počítač hraje…';$('main').disabled=true;$('enough').hidden=true;
+    $('main').textContent=tr('cpuPlays');$('main').disabled=true;$('enough').hidden=true;
     if(!busy)aiT=setTimeout(aiPlay,phase==='done'?1800:sel.size?1000:850);
   }
   if(role&&!isAI()&&phase!=='over'&&P.indexOf(actor())!==me){
-    $('main').textContent=actor().n+' hraje…';$('main').disabled=true;$('enough').hidden=true;
+    $('main').textContent=tr('plays',actor().n);$('main').disabled=true;$('enough').hidden=true;
   }
   $('chat').hidden=!role;
   if(role==='host'&&conn&&conn.open)conn.send({t:'s',s:snap()});
 }
+$('jn').oninput=()=>{$('jn').dataset.t=1};
+document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>{
+  lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}
+  applyLang();if(P&&!$('game').hidden)render();
+});
+applyLang();
 </script>
 </body>
 </html>
