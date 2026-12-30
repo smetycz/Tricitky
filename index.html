@@ -87,6 +87,19 @@ details{max-width:520px;margin:28px auto 0;color:var(--ink);opacity:.9}
 #chat{max-width:520px;margin:18px auto 0;background:#00000030;border-radius:16px;padding:10px}
 #log{height:130px;overflow-y:auto;font-size:.92rem;padding:4px 6px}#log p{margin:0 0 4px;overflow-wrap:anywhere}#log .me b{color:var(--gold)}
 .cin{display:flex;gap:8px;margin-top:8px}.cin input{flex:1;min-width:0}.cin .small{white-space:nowrap}
+/* počítač: chat vpravo vedle kostek */
+@media(min-width:900px){
+  main:has(#chat:not([hidden])){max-width:1040px}
+  #game:has(#chat:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:24px;align-items:start}
+  #game:has(#chat:not([hidden])) #sheet{grid-column:1/-1;grid-row:1}
+  #game:has(#chat:not([hidden])) #info{grid-column:1;grid-row:2}
+  #game:has(#chat:not([hidden])) #table{grid-column:1;grid-row:3;width:100%}
+  #game:has(#chat:not([hidden])) #bank{grid-column:1;grid-row:4}
+  #game:has(#chat:not([hidden])) .actions{grid-column:1;grid-row:5;width:100%}
+  #game:has(#chat:not([hidden])) #chat{grid-column:2;grid-row:2/6;margin:20px 0 0;max-width:none}
+  #game:has(#chat:not([hidden])) #log{height:380px}
+  #game:has(#chat:not([hidden])) .center{grid-column:1/-1;grid-row:6}
+}
 </style>
 </head>
 <body>
