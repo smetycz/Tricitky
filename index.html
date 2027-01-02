@@ -113,6 +113,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin:4px 
     <label><span data-i18n="opp">Protihráč</span><select id="who"><option value="human" data-i18n="oppHuman">Další hráči</option><option value="cpu" data-i18n="oppCpu">Počítač</option><option value="net" data-i18n="oppNet">Online (odkaz)</option></select></label>
     <label><span data-i18n="variant">Varianta</span><select id="mode"><option value="std" data-i18n="vStd">Standardní</option><option value="bully" data-i18n="vBully">Šikana</option></select></label>
   </div>
+  <div class="opts" id="cntw" hidden><label><span data-i18n="cnt">Počet hráčů</span><select id="cnt"><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
   <p class="hint" data-i18n="hint">Každý začíná s 30 body. V šikaně hází příští hráč odebírací číslo na sebe.</p>
   <div id="names"></div>
   <button class="small" id="add" data-i18n="add">Přidat hráče</button>
@@ -166,7 +167,7 @@ const T={
 cs:{
  title:'Třicítky – hra s kostkami',h1:'Třicítky',opp:'Protihráč',oppHuman:'Další hráči',oppCpu:'Počítač',oppNet:'Online (odkaz)',variant:'Varianta',vStd:'Standardní',vBully:'Šikana',
  hint:'Každý začíná s 30 body. V šikaně hází příští hráč odebírací číslo na sebe.',add:'Přidat hráče',start:'Začít hru',mkLink:'Vytvořit odkaz',
- invite:'Pošlete tento odkaz kamarádům (až čtyřem). Stránku nechte otevřenou, hra běží u vás.',goBtn:'Začít hru',lobby:(n,k)=>'Připojeni ('+k+'/5): '+n,full:'Hra je plná nebo už začala.',playerLeft:n=>'Hráč odpojen: '+n,inviteAria:'Odkaz na pozvání',copy:'Kopírovat odkaz',
+ invite:'Pošlete tento odkaz kamarádům. Hra začne, jakmile se připojí všichni. Stránku nechte otevřenou, hra běží u vás.',cnt:'Počet hráčů',goBtn:'Začít hru',lobby:(n,k,m)=>'Připojeni ('+k+'/'+m+'): '+n,full:'Hra je plná nebo už začala.',playerLeft:n=>'Hráč odpojen: '+n,inviteAria:'Odkaz na pozvání',copy:'Kopírovat odkaz',
  joinTxt:'Kamarád vás zve do hry Třicítky. Zadejte své jméno:',yourName:'Vaše jméno',joinBtn:'Připojit se',
  chatPh:'Napište zprávu…',msgAria:'Zpráva',send:'Poslat',quit:'Zpět na výběr hráčů',rules:'Pravidla',
  r1:'Hoď šesti kostkami. Po každém hodu odlož do banku aspoň jednu a zbytkem házej znovu, dokud jich v banku není šest. Dokud máš v součtu méně než 30, můžeš tah ukončit dřív tlačítkem „Stačí mi“ a chybějící body si odečíst.',r2:'Součet pod 30: o rozdíl přijdeš ty. Přesně 30: nic se nemění. Nad 30: rozdíl je odebírací číslo.',r3:'V útoku házíš znovu šesti kostkami a odkládáš odebírací číslo. Jakmile v některém hodu nepadne, útok končí a hraje další hráč. Součet těchto kostek ztratí další hráč. Když ho dostaneš na všech šesti, útočíš ještě jednou a body se sčítají.',r4:'Kdo nemá body, vypadává. Vyhrává poslední hráč ve hře.',r5:'Šikana: kdo hodí přes 30, neútočí. Další hráč musí na sebe házet odebírací číslo a háže, dokud padá (šest kostek znamená další kolo). Pak hází svůj běžný tah.',r6:'Proti počítači: napište jen své jméno. Počítač hraje sám a při odkládání kostek počítá nejlepší možný tah.',r7:'Dokoupení: kdo přijde o všechny body, dostane jednu další šanci. Dokoupí se hned, automaticky, jakmile klesne na 0 bodů. Pokud se ještě nedokoupil někdo další, dostane nejmenší skóre z nedokoupených hráčů. Pokud jsou ostatní už dokoupení, dostane skóre toho z nich, kdo má bodů nejvíc. Podruhé už vypadává.',
@@ -186,11 +187,11 @@ cs:{
  busyBtn:'Hází se…',cpuPlays:'Počítač hraje…',plays:n=>n+' hraje…',enough:(x,k)=>'Stačí mi '+x+' (−'+pts(k)+')',dieAria:v=>'Kostka '+v,grave:'Hrobeček',
  noPeerHost:'Online hra potřebuje knihovnu PeerJS a vlastní hosting (např. GitHub Pages).',waiting:'Čekám na kamaráda…',connFail:e=>'Spojení se nepodařilo ('+e+').',
  friendLeft:'Kamarád se odpojil.',hostLeft:'Hostitel se odpojil.',connLost:'Spojení přerušeno',noPeerGuest:'Online hra potřebuje knihovnu PeerJS a připojení k internetu.',
- joined:'Spojeno, čekám, až organizátor spustí hru…',ended:'Spojení bylo ukončeno.'},
+ joined:'Spojeno, čekám na ostatní hráče…',ended:'Spojení bylo ukončeno.'},
 en:{
  title:'Thirty – a dice game',h1:'Thirty',opp:'Opponent',oppHuman:'Other players',oppCpu:'Computer',oppNet:'Online (link)',variant:'Variant',vStd:'Standard',vBully:'Bully',
  hint:'Everyone starts with 30 points. In Bully, the next player rolls the take-away number on themselves.',add:'Add player',start:'Start game',mkLink:'Create link',
- invite:'Send this link to your friends (up to four). Keep this page open, the game runs on your side.',goBtn:'Start game',lobby:(n,k)=>'Joined ('+k+'/5): '+n,full:'The game is full or has already started.',playerLeft:n=>'Player disconnected: '+n,inviteAria:'Invitation link',copy:'Copy link',
+ invite:'Send this link to your friends. The game starts as soon as everyone has joined. Keep this page open, the game runs on your side.',cnt:'Number of players',goBtn:'Start game',lobby:(n,k,m)=>'Joined ('+k+'/'+m+'): '+n,full:'The game is full or has already started.',playerLeft:n=>'Player disconnected: '+n,inviteAria:'Invitation link',copy:'Copy link',
  joinTxt:'Your friend invites you to play Thirty. Enter your name:',yourName:'Your name',joinBtn:'Join',
  chatPh:'Type a message…',msgAria:'Message',send:'Send',quit:'Back to player selection',rules:'Rules',
  r1:'Roll six dice. After each roll, set aside at least one die in the bank and roll the rest again until all six are banked. While your total is under 30, you may end your turn early with the “Stop” button and take the missing points off your score.',r2:'Total under 30: you lose the difference. Exactly 30: nothing changes. Over 30: the difference is the take-away number.',r3:'In an attack you roll all six dice again and set aside the take-away number. As soon as a roll contains none, the attack ends and the next player takes their turn. The next player loses the sum of those dice. If you get it on all six dice, you attack once more and the points add up.',r4:'A player with no points is eliminated. The last player left wins.',r5:'Bully: whoever rolls over 30 does not attack. The next player must roll the take-away number on themselves and keeps rolling while it comes up (six dice means another round). Then they take their normal turn.',r6:'Against the computer: just enter your name. The computer plays by itself and calculates the best possible move when setting dice aside.',r7:'Buy-in: a player who loses all points gets one more chance. They buy back in immediately and automatically when they drop to 0 points. If another player hasn\'t bought back in yet, they get the lowest score among those who haven\'t. If everyone else has already bought back in, they get the score of the one with the most points. The second time, they are eliminated.',
@@ -210,7 +211,7 @@ en:{
  busyBtn:'Rolling…',cpuPlays:'Computer is playing…',plays:n=>n+' is playing…',enough:(x,k)=>'Stop at '+x+' (−'+pts(k)+')',dieAria:v=>'Die '+v,grave:'Tombstone',
  noPeerHost:'Online play needs the PeerJS library and your own hosting (e.g. GitHub Pages).',waiting:'Waiting for your friend…',connFail:e=>'Connection failed ('+e+').',
  friendLeft:'Your friend disconnected.',hostLeft:'The host disconnected.',connLost:'Connection lost',noPeerGuest:'Online play needs the PeerJS library and an internet connection.',
- joined:'Connected, waiting for the host to start the game…',ended:'The connection was closed.'}
+ joined:'Connected, waiting for the other players…',ended:'The connection was closed.'}
 };
 function tr(k,...a){const v=T[lang][k];return typeof v==='function'?v(...a):v}
 const pts=n=>tr('pts',n);
@@ -256,6 +257,7 @@ $('who').onchange=()=>{
   const v=$('who').value;
   $('setup').classList.toggle('cpu',v!=='human');
   updateStart();
+  $('cntw').hidden=v!=='net';
 };
 $('start').onclick=()=>{
   clearTimeout(aiT);
@@ -270,7 +272,7 @@ $('quit').onclick=()=>{
   clearTimeout(aiT);
   try{conn&&conn.close();seats.forEach(c=>c&&c.close());lobby.forEach(l=>l.c.close());peer&&peer.destroy()}catch(e){}
   role=null;conn=null;peer=null;rem=false;seats=[];lobby=[];
-  $('invite').hidden=true;$('go').hidden=true;$('plist').textContent='';$('start').disabled=false;$('log').replaceChildren();
+  $('invite').hidden=true;$('go').hidden=true;$('plist').textContent='';$('start').disabled=false;$('cnt').disabled=false;$('log').replaceChildren();
   $('setup').hidden=false;$('game').hidden=true;
 };
 
@@ -440,7 +442,7 @@ function aiPlay(){
 }
 
 // ---- online hra (PeerJS, hostitel rozhoduje, host jen zobrazuje) ----
-let role=null,peer=null,conn=null,rem=false,me=0,seats=[],lobby=[],hostName='',rejected=false;
+let role=null,peer=null,conn=null,rem=false,me=0,seats=[],lobby=[],hostName='',cap=2,rejected=false;
 const gsend=(k,i)=>{if(role==='guest'){conn&&conn.open&&conn.send({t:'a',k,i});return true}return false};
 function locked(){return isAI()||(!!role&&!rem&&phase!=='over'&&P.indexOf(actor())!==me)}
 function snap(){return {P,cur,phase,dice,bank,sel:[...sel],target,hits,msg,pos,bully,pending,same,self,busy}}
@@ -455,8 +457,7 @@ function applySnap(s,i){
 function bcast(){const s=snap();seats.forEach((c,i)=>{if(c&&c.open)c.send({t:'s',s,me:i})})}
 function uniq(n,taken){const b=n;let k=2;while(taken.includes(n))n=b+' ('+(k++)+')';return n}
 function updateLobby(){
-  $('plist').textContent=tr('lobby',[hostName,...lobby.map(l=>l.n)].join(', '),lobby.length+1);
-  $('go').hidden=lobby.length<1;
+  $('plist').textContent=tr('lobby',[hostName,...lobby.map(l=>l.n)].join(', '),lobby.length+1,cap);
 }
 function startOnline(){
   if(!lobby.length||!$('game').hidden)return;
@@ -481,9 +482,11 @@ function dropPlayer(idx){
 function hostData(c,d){
   const i=seats.indexOf(c);
   if(d.t==='hello'){
-    if(!$('game').hidden||lobby.length>=4||lobby.some(l=>l.c===c)){c.send({t:'full'});setTimeout(()=>c.close(),300);return}
+    if(!$('game').hidden||lobby.length>=cap-1||lobby.some(l=>l.c===c)){c.send({t:'full'});setTimeout(()=>c.close(),300);return}
     lobby.push({c,n:uniq(String(d.n||'').trim().slice(0,16)||tr('player',lobby.length+2),[hostName,...lobby.map(l=>l.n)])});
-    updateLobby();return;
+    updateLobby();
+    if(lobby.length>=cap-1)startOnline();
+    return;
   }
   if(i<1||!P)return;
   if(d.t==='c'){
@@ -503,7 +506,7 @@ function hostOnline(){
   if(!window.Peer){$('st').textContent=tr('noPeerHost');return}
   hostName=$('names').children[0].querySelector('input').value.trim()||tr('player',1);
   const code=Math.random().toString(36).slice(2,10);
-  role='host';me=0;seats=[];lobby=[];$('start').disabled=true;
+  role='host';me=0;seats=[];lobby=[];cap=+$('cnt').value||2;$('start').disabled=true;$('cnt').disabled=true;
   peer=new Peer('tricitky-'+code);
   peer.on('open',()=>{$('link').value=location.href.split('#')[0]+'#hra-'+code;$('st').textContent=tr('waiting');updateLobby()});
   peer.on('error',e=>{$('st').textContent=tr('connFail',e.type)});
